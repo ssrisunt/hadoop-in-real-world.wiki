@@ -55,8 +55,8 @@ Working With HDFS
 
     * Write to HDFS
 
-    '''     
-    
+  
+      '''
 
         UserGroupInformation ugi = UserGroupInformation.createRemoteUser("vagrant");
 
@@ -98,7 +98,7 @@ Working With HDFS
             }
         });
 
+      '''
  
-    '''
 
     * Read from HDFS
