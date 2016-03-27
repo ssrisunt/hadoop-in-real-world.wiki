@@ -26,7 +26,7 @@ Working With HDFS
     * # hdfs dfs -Ddfs.replication=3 -cp /user/vagrant/test1/test2.txt /user/vagrant/test1/test4.txt
 
 * **File System Check**
-    * # sudo -u hdfs hdfs fsck /user/vagrant/test1/test3.txt
+    * # sudo -u hdfs hdfs fsck /user/vagrant/test1/test4.txt -files -blocks -locations
 
     Connecting to namenode via http://vm-cluster-node1:50070
     FSCK started by hdfs (auth:SIMPLE) from /10.211.55.100 for path /user/vagrant/test1/test4.txt at Sun Mar 27    13:16:40 UTC 2016
