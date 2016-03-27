@@ -56,7 +56,7 @@ Working With HDFS
     * Write to HDFS
 
     '''     
-     public static void main(final String[] args) throws Exception {
+    
 
         UserGroupInformation ugi = UserGroupInformation.createRemoteUser("vagrant");
 
@@ -98,7 +98,7 @@ Working With HDFS
             }
         });
 
-      }
+ 
     '''
 
     * Read from HDFS
