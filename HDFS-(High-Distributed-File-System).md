@@ -5,8 +5,8 @@
 Working With HDFS
 
 * Local File System
-    * s
+    * ls
     * mkdir
     * cp
-  *mv 
-  *rm
+    * mv 
+    * rm
