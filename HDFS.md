@@ -50,3 +50,55 @@ Working With HDFS
       Number of data-nodes:		3
       Number of racks:		1
      FSCK ended at Sun Mar 27 13:16:40 UTC 2016 in 1 milliseconds
+
+* **HDFS Java Client**
+
+    * Write to HDFS
+
+   '''
+     public static void main(final String[] args) throws Exception {
+
+        UserGroupInformation ugi = UserGroupInformation.createRemoteUser("vagrant");
+
+
+        ugi.doAs(new PrivilegedExceptionAction<Void>() {
+
+            public Void run() throws Exception {
+
+                Configuration conf = new Configuration();
+                //fs.default.name should match the corresponding value
+                // in your core-site.xml in hadoop cluster
+                conf.set("fs.default.name", "hdfs://vm-cluster-node1:8020");
+                conf.set("hadoop.job.ugi", "vagrant");
+                // in case you are running mapreduce job , need to set
+                // 'mapred.job.tracker' as you did
+                //conf.set("mapred.job.tracker", "hostname:port");
+
+                //String localSrc = args[0];
+                String dst = args[0];
+                //String uri = args[2];
+
+                System.out.println("Connecting to ---" + conf.get("fs.defaultFS"));
+
+                FileSystem fs = FileSystem.get(URI.create(dst), conf);
+                FSDataInputStream in = null;
+
+                try {
+                    in = fs.open(new Path(dst));
+                    IOUtils.copyBytes(in, System.out, 4096, true);
+                } finally {
+                    IOUtils.closeStream(in);
+                }
+
+
+
+
+
+                return null;
+            }
+        });
+
+    }
+    '''
+
+    * Read from HDFS
