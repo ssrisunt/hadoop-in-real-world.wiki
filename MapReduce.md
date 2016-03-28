@@ -264,3 +264,86 @@ Combine records : 251 but 0 for previous run with combiner.
         Combine input records=15000
         Combine output records=251
 ```
+## Counter
+
+Use Counter to debug data.
+
+Example - Print Count HIGH or LOW volume and total should match to total records.
+```
+$ hadoop jar /home/vagrant/jars/maximumclosepricecounter-1.0.jar com.srisunt.MaxClosePriceCounter /user/vagrant/stock/in /user/vagrant/stock/outCounter 
+16/03/28 18:12:01 INFO client.RMProxy: Connecting to ResourceManager at vm-cluster-node1/10.211.55.100:8032
+16/03/28 18:12:01 WARN mapreduce.JobResourceUploader: Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+16/03/28 18:12:02 INFO input.FileInputFormat: Total input paths to process : 2
+16/03/28 18:12:02 INFO mapreduce.JobSubmitter: number of splits:2
+16/03/28 18:12:02 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1459184200180_0009
+16/03/28 18:12:03 INFO impl.YarnClientImpl: Submitted application application_1459184200180_0009
+16/03/28 18:12:03 INFO mapreduce.Job: The url to track the job: http://vm-cluster-node1:8088/proxy/application_1459184200180_0009/
+16/03/28 18:12:03 INFO mapreduce.Job: Running job: job_1459184200180_0009
+16/03/28 18:12:08 INFO mapreduce.Job: Job job_1459184200180_0009 running in uber mode : false
+16/03/28 18:12:08 INFO mapreduce.Job:  map 0% reduce 0%
+16/03/28 18:12:14 INFO mapreduce.Job:  map 100% reduce 0%
+16/03/28 18:12:21 INFO mapreduce.Job:  map 100% reduce 67%
+16/03/28 18:12:25 INFO mapreduce.Job:  map 100% reduce 100%
+16/03/28 18:12:26 INFO mapreduce.Job: Job job_1459184200180_0009 completed successfully
+16/03/28 18:12:26 INFO mapreduce.Job: Counters: 51
+	File System Counters
+		FILE: Number of bytes read=74084
+		FILE: Number of bytes written=725634
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=839233
+		HDFS: Number of bytes written=2548
+		HDFS: Number of read operations=15
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=6
+	Job Counters 
+		Launched map tasks=2
+		Launched reduce tasks=3
+		Data-local map tasks=2
+		Total time spent by all maps in occupied slots (ms)=8310
+		Total time spent by all reduces in occupied slots (ms)=10822
+		Total time spent by all map tasks (ms)=8310
+		Total time spent by all reduce tasks (ms)=10822
+		Total vcore-seconds taken by all map tasks=8310
+		Total vcore-seconds taken by all reduce tasks=10822
+		Total megabyte-seconds taken by all map tasks=8509440
+		Total megabyte-seconds taken by all reduce tasks=11081728
+	Map-Reduce Framework
+		Map input records=15000
+		Map output records=15000
+		Map output bytes=129751
+		Map output materialized bytes=74199
+		Input split bytes=290
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=251
+		Reduce shuffle bytes=74199
+		Reduce input records=15000
+		Reduce output records=251
+		Spilled Records=30000
+		Shuffled Maps =6
+		Failed Shuffles=0
+		Merged Map outputs=6
+		GC time elapsed (ms)=378
+		CPU time spent (ms)=5850
+		Physical memory (bytes) snapshot=1496944640
+		Virtual memory (bytes) snapshot=8618254336
+		Total committed heap usage (bytes)=1084227584
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	com.srisunt.MaxClosePriceMapper$Volume
+		HIGH_VOLUME=2339
+		LOW_VOLUME=12661
+	File Input Format Counters 
+		Bytes Read=838943
+	File Output Format Counters 
+		Bytes Written=2548
+
+```
+
