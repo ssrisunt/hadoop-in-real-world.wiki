@@ -178,6 +178,8 @@ vagrant@vm-cluster-node1:~/data$ hadoop jar /home/vagrant/jars/maximumcloseprice
 
 For example Average of Stock Price:
 
+Correct average is 70.4 but with Combiner, wrong average 69.58.
+
 ![Sample Problem](images/combiner_avg_wrong.jpg)
 
 ```
