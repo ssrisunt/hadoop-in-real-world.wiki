@@ -256,3 +256,9 @@ $ hadoop jar /home/vagrant/jars/maximumclosepricecombiner-1.0.jar com.srisunt.Ma
 ```
 
 ![Sample Problem](images/combiner.jpg)
+
+Combine records : 251 but 0 for previous run with combiner.
+```
+        Combine input records=15000
+        Combine output records=251
+```
