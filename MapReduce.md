@@ -269,6 +269,43 @@ Combine records : 251 but 0 for previous run with combiner.
 Use Counter to debug data.
 
 Example - Print Count HIGH or LOW volume and total should match to total records.
+
+Code -
+```
+public class MaxClosePriceMapper extends
+        Mapper<LongWritable, Text, Text, FloatWritable> {
+
+    public enum Volume {
+        HIGH_VOLUME,
+        LOW_VOLUME
+    }
+
+    @Override
+    public void map(LongWritable key, Text value, Context context)
+            throws IOException, InterruptedException {
+
+        String line = value.toString();
+        String[] items = line.split(",");
+
+        String stock = items[1];
+        Float closePrice = Float.parseFloat(items[6]);
+
+
+        int volumne = Integer.parseInt(items[7]);
+
+        if(volumne>=500000)
+            context.getCounter(Volume.HIGH_VOLUME).increment(1);
+        else
+            context.getCounter(Volume.LOW_VOLUME).increment(1);
+
+        context.write(new Text(stock), new FloatWritable(closePrice));
+
+    }
+
+}
+```
+
+Run -
 ```
 $ hadoop jar /home/vagrant/jars/maximumclosepricecounter-1.0.jar com.srisunt.MaxClosePriceCounter /user/vagrant/stock/in /user/vagrant/stock/outCounter 
 16/03/28 18:12:01 INFO client.RMProxy: Connecting to ResourceManager at vm-cluster-node1/10.211.55.100:8032
