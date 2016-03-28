@@ -18,8 +18,10 @@ Example: With Sample Stocks Dataset, each records has symbol, date, open, close.
 ![Sample Problem](images/input_split.jpg)
      * Input Split boundary
 ![Sample Problem](images/record_split_boundary.jpg)
+     * Single Reducer (Bottleneck)
+![Sample Problem](images/reduce_pharse.jpgg)
      * Shuffle
 ![Sample Problem](images/mutiple_reducers.jpg)
-     * Reduce
+     * Multiple Reducers
 ![Sample Problem](images/mutiple_reducers.jpg)
  
