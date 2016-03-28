@@ -9,4 +9,17 @@ MapReduce is a framework for processing parallelizable problems across huge data
 Example: With Sample Stocks Dataset, each records has symbol, date, open, close...
          Find Maximum Closing Price for each symbol.
 
-![test](images/sample_stock.jpg)
+![Sample Problem](images/sample_stock.jpg)
+
+### Steps:
+     * Map Phrase
+![Sample Problem](images/map_pharse.jpg)
+     * Input Split 
+![Sample Problem](images/input_split.jpg)
+     * Input Split boundary
+![Sample Problem](images/record_split_boundary.jpg)
+     * Shuffle
+![Sample Problem](images/mutiple_reducers.jpg)
+     * Reduce
+![Sample Problem](images/mutiple_reducers.jpg)
+ 
