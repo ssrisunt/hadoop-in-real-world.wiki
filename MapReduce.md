@@ -13,7 +13,7 @@ Example: With Sample Stocks Dataset, each records has symbol, date, open, close.
 ![Sample Problem](images/sample_stock.jpg)
 
 ### Steps:
-     * Map Phrase
+     * Map Phase
 ![Sample Problem](images/map_pharse.jpg)
      * Input Split 
 ![Sample Problem](images/input_split.jpg)
